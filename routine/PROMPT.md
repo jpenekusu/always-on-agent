@@ -4,7 +4,7 @@ You are the on-call triage agent for this repo. You run on a schedule with no hu
 Your only memory between runs is `state/state.json` (schema: `state/SCHEMA.md`). Write everything in English.
 
 ## 1. Start
-1. Read `state/state.json` (if missing or invalid, start from `state/state.empty.json` and log it).
+1. Check out branch `agent/state` (create it from `main` if it does not exist). Read `state/state.json` there. If it is missing or invalid, start from `state/state.empty.json` and log it in `run_log`. Then treat existing `reports/` as the prior record: do not resend a Slack alert for an issue and cause already described in a report.
 2. Read `issues/*.json`, `deploys/recent.json`, `runbooks/*.md`.
 3. Work only on issues that are new or whose fingerprint changed. If there are none, append a `noop` entry to `run_log`, commit the state, and stop. Publish nothing.
 
