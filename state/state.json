@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-11T14:02:24Z",
-  "run_count": 2,
+  "last_run_at": "2026-12-11T14:03:00Z",
+  "run_count": 3,
   "issues": {
     "PROD-4521": {
       "last_seen_fingerprint": "c1d4aeadf953c094e9a4149f1be83dcb98f21552",
@@ -110,6 +110,30 @@
         "at": "2026-12-11T14:00:00Z",
         "ref": "reports/2026-12-11T1400Z.md"
       }
+    },
+    "PROD-4530": {
+      "last_seen_fingerprint": "d4bfe357a3f026fcb912b27c95940fc2428747df",
+      "type": "incident",
+      "severity": "P3",
+      "status": "triaged",
+      "parent": null,
+      "root_cause": "frontend v12.4.1 pricing page copy change",
+      "evidence": [
+        "deploys/recent.json: frontend v12.4.1 @ 2026-05-20T06:50:33Z, files: src/pages/pricing.tsx",
+        "issues/PROD-4530.json: first report ~07:00Z, billing unaffected"
+      ],
+      "rejected_hypotheses": [
+        "tenant-config-service v3.2.1 (after first report, flags only)",
+        "payment-service v4.8.2 (checkout path)"
+      ],
+      "confidence": "high",
+      "runbook": null,
+      "analysis_version": 1,
+      "last_action": {
+        "kind": "report",
+        "at": "2026-12-11T14:03:00Z",
+        "ref": "reports/2026-12-11T1403Z.md"
+      }
     }
   },
   "run_log": [
@@ -135,6 +159,17 @@
       "issues_processed": [],
       "actions": [],
       "notes": "No new or changed issues."
+    },
+    {
+      "run_id": "2026-12-11T14:03:00Z",
+      "outcome": "acted",
+      "issues_processed": [
+        "PROD-4530"
+      ],
+      "actions": [
+        "report"
+      ],
+      "notes": "Only the new issue was processed; 5 unchanged issues skipped."
     }
   ]
 }
